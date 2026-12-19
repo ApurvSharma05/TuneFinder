@@ -1,8 +1,15 @@
-# 🎵 TuneFinder
+# TuneFinder
 
-**TuneFinder** is a next-generation music discovery engine built with **FastAPI**, **Spotipy (Spotify Web API)**, and modern async web architecture. It allows users to find tailored tracks and preview music based on combinations of artists, genres, and audio moods (e.g. Chill, Energetic, Deep Focus, Party, Melancholy, Workout).
+Find tracks by mood, artist or genre with FastAPI and Spotify. Listen to previews when available.
 
----
+[Setup](#setup)
+
+```mermaid
+flowchart LR
+    A["Mood or artist"] --> B["Spotify search"] --> C["Track list"] --> D["Preview"]
+```
+
+**Try a mood** · Choose *Deep Focus* to explore tracks, or search for an artist. The [API routes](main.py) handle the request and the [Spotify service](spotify_service.py) retrieves matches.
 
 ## ✨ Key Features
 
@@ -16,7 +23,7 @@
 
 ---
 
-## 🚀 Quickstart Guide
+## Setup
 
 ### 1. Prerequisites
 * Python 3.10+
@@ -24,7 +31,7 @@
 
 ### 2. Installation
 ```bash
-# Clone or navigate to the directory
+git clone https://github.com/ApurvSharma05/TuneFinder.git
 cd TuneFinder
 
 # Install dependencies
@@ -74,7 +81,6 @@ Open your browser at:
 ```
 TuneFinder/
 ├── .env                  # Spotify credentials & app configuration (gitignored)
-├── .env.example          # Sample environment configuration
 ├── .gitignore            # Git ignore rules
 ├── requirements.txt      # Python dependencies
 ├── main.py               # FastAPI application & route controllers
